@@ -77,7 +77,12 @@ import Checkout_IOS
 
 ### CocoaPods
 
+CocoaPods trunk became read-only on 2 December 2026, so new Checkout-IOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). List it at the top of your Podfile together with trunk: naming any source turns off the default one, and the other pods still come from trunk.
+
 ```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '15.0'
 
 target 'YourApp' do
@@ -86,10 +91,13 @@ target 'YourApp' do
 end
 ```
 
-CocoaPods installs Checkout-IOS 1.0.7, the last version on CocoaPods trunk. Use Swift Package Manager for 1.0.8 and later.
+| Podfile sources | Checkout-IOS you get |
+|---|---|
+| Tap spec repo and trunk, as above | **1.0.8**, the latest |
+| None (trunk only) | 1.0.7, the last version on trunk |
 
 ```bash
-pod install
+pod install --repo-update
 ```
 
 Open the generated `.xcworkspace`, not the `.xcodeproj`.
