@@ -22,7 +22,7 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 
 | | Swift Package Manager | CocoaPods |
 |---|---|---|
-| Minimum iOS | 13.0 (as declared in `Package.swift`) | 15.0 |
+| Minimum iOS | 15.0 | 15.0 |
 | Xcode | Latest stable | Latest stable (Xcode 27 builds iOS 15+ only) |
 
 > [!NOTE]
