@@ -22,13 +22,13 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 
 | | Swift Package Manager | CocoaPods |
 |---|---|---|
-| Latest version | **1.0.8** | **1.0.7** (CocoaPods trunk became read-only in December 2026) |
+| Latest version | **1.0.10** | **1.0.7** (CocoaPods trunk became read-only in December 2026) |
 | Minimum iOS | 15.0 | 15.0 |
-| Xcode | 16.3 or later | 16.3 or later (Xcode 27 builds iOS 15+ only) |
+| Xcode | 15 or later | 15 or later |
 | Tested with | Xcode 27.1, iOS 27.0 simulator | Xcode 27.1, iOS 27.0 simulator |
 
 > [!NOTE]
-> Current release: **1.0.8**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
+> Current release: **1.0.10**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
 
 ## How it works
 
@@ -63,7 +63,7 @@ Select the `Checkout-IOS` product and add it to your app target. Or, in `Package
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", from: "1.0.8")
+    .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", from: "1.0.10")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -96,7 +96,7 @@ end
 
 | Podfile sources | Checkout-IOS you get |
 |---|---|
-| Tap spec repo and trunk, as above | **1.0.8**, the latest |
+| Tap spec repo and trunk, as above | **1.0.10**, the latest |
 | None (trunk only) | 1.0.7, the last version on trunk |
 
 ```bash
