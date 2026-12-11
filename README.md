@@ -49,7 +49,7 @@ sequenceDiagram
 ## Installation
 
 > [!IMPORTANT]
-> If your app also uses Card-iOS, add both SDKs the same way: both with Swift Package Manager, or both with CocoaPods. They share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`). With one SDK from each, the app gets each of those libraries twice.
+> If your app also uses Card-iOS or TapApplePayKit-iOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`), and all three use `TapCardVlidatorKit-iOS`. With a mix, the app gets those libraries twice.
 
 ### Swift Package Manager
 
