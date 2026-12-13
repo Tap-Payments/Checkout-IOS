@@ -9,6 +9,8 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 - [Requirements](#requirements)
 - [How it works](#how-it-works)
 - [Installation](#installation)
+  - [Using more than one Tap SDK](MULTIPLE_TAP_SDKS.md)
+  - [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md)
 - [Info.plist](#infoplist)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -25,7 +27,6 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 | Latest version | **1.0.10** | **1.0.10**, from Tap's spec repo (see [CocoaPods](#cocoapods)). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. |
 | Minimum iOS | 15.0 | 15.0 |
 | Xcode | 15 or later | 15 or later |
-| Tested with | Xcode 27.1, iOS 27.0 simulator | Xcode 27.1, iOS 27.0 simulator |
 
 > [!NOTE]
 > Current release: **1.0.10**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
@@ -49,7 +50,7 @@ sequenceDiagram
 ## Installation
 
 > [!IMPORTANT]
-> If your app also uses Card-iOS or TapApplePayKit-iOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`), and all three use `TapCardVlidatorKit-iOS`. With a mix, the app gets those libraries twice.
+> If your app also uses Card-iOS or TapApplePayKit-iOS, add all of Tap's SDKs the same way. See [Using more than one Tap SDK](MULTIPLE_TAP_SDKS.md).
 
 ### Swift Package Manager
 
@@ -106,17 +107,7 @@ pod install --repo-update
 Open the generated `.xcworkspace`, not the `.xcodeproj`.
 
 > [!TIP]
-> On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. Add this hook to the end of your Podfile (copied from [`CocoaPodsExample/Podfile`](CocoaPodsExample/Podfile)):
->
-> ```ruby
-> post_install do |installer|
->   installer.pods_project.targets.each do |target|
->     target.build_configurations.each do |config|
->       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
->     end
->   end
-> end
-> ```
+> On Xcode 27, some transitive pods still declare a minimum below iOS 15 and fail to build. See [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md) for the Podfile hook that fixes it.
 
 ## Info.plist
 
@@ -379,7 +370,7 @@ Before running, open `Keys.swift` and replace the placeholder `YOUR_TAP_PUBLIC_K
 
 | Problem | Fix |
 |---|---|
-| CocoaPods build fails on Xcode 27 with an `IPHONEOS_DEPLOYMENT_TARGET` error | Set `platform :ios, '15.0'` and add the `post_install` hook from [Installation](#cocoapods). |
+| CocoaPods build fails on Xcode 27 with an `IPHONEOS_DEPLOYMENT_TARGET` error | Set `platform :ios, '15.0'` and add the `post_install` hook from [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md). |
 | App crashes when tapping the card scanner | Add `NSCameraUsageDescription` to Info.plist. |
 | Camera permission denied | The checkout closes and `onError` fires with `{"error":"The user didn't approve accessing the camera."}`. Ask the user to enable the camera in Settings. |
 | No callbacks arrive | Your delegate was deallocated. The SDK holds it weakly; retain it. |
