@@ -22,13 +22,13 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 
 | | Swift Package Manager | CocoaPods |
 |---|---|---|
-| Latest version | **1.0.8** | **1.0.7** (CocoaPods trunk became read-only in December 2026) |
+| Latest version | **1.0.10** | **1.0.7** (CocoaPods trunk became read-only in December 2026) |
 | Minimum iOS | 15.0 | 15.0 |
-| Xcode | 16.3 or later | 16.3 or later (Xcode 27 builds iOS 15+ only) |
+| Xcode | 15 or later | 15 or later |
 | Tested with | Xcode 27.1, iOS 27.0 simulator | Xcode 27.1, iOS 27.0 simulator |
 
 > [!NOTE]
-> Current release: **1.0.8**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
+> Current release: **1.0.10**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
 
 ## How it works
 
@@ -48,6 +48,9 @@ sequenceDiagram
 
 ## Installation
 
+> [!IMPORTANT]
+> If your app also uses Card-iOS or TapApplePayKit-iOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`), and all three use `TapCardVlidatorKit-iOS`. With a mix, the app gets those libraries twice.
+
 ### Swift Package Manager
 
 In Xcode choose **File > Add Package Dependencies...** and enter:
@@ -60,7 +63,7 @@ Select the `Checkout-IOS` product and add it to your app target. Or, in `Package
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", from: "1.0.8")
+    .package(url: "https://github.com/Tap-Payments/Checkout-IOS.git", from: "1.0.10")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -77,7 +80,12 @@ import Checkout_IOS
 
 ### CocoaPods
 
+CocoaPods trunk became read-only on 2 December 2026, so new Checkout-IOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). List it at the top of your Podfile together with trunk: naming any source turns off the default one, and the other pods still come from trunk.
+
 ```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '15.0'
 
 target 'YourApp' do
@@ -86,10 +94,13 @@ target 'YourApp' do
 end
 ```
 
-CocoaPods installs Checkout-IOS 1.0.7, the last version on CocoaPods trunk. Use Swift Package Manager for 1.0.8 and later.
+| Podfile sources | Checkout-IOS you get |
+|---|---|
+| Tap spec repo and trunk, as above | **1.0.10**, the latest |
+| None (trunk only) | 1.0.7, the last version on trunk |
 
 ```bash
-pod install
+pod install --repo-update
 ```
 
 Open the generated `.xcworkspace`, not the `.xcodeproj`.
