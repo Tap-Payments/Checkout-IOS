@@ -9,6 +9,7 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 - [Requirements](#requirements)
 - [How it works](#how-it-works)
 - [Installation](#installation)
+  - [Using more than one Tap SDK](#using-more-than-one-tap-sdk)
 - [Info.plist](#infoplist)
 - [Quick start](#quick-start)
 - [Callbacks](#callbacks)
@@ -25,7 +26,6 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 | Latest version | **1.0.10** | **1.0.10**, from Tap's spec repo (see [CocoaPods](#cocoapods)). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. |
 | Minimum iOS | 15.0 | 15.0 |
 | Xcode | 15 or later | 15 or later |
-| Tested with | Xcode 27.1, iOS 27.0 simulator | Xcode 27.1, iOS 27.0 simulator |
 
 > [!NOTE]
 > Current release: **1.0.10**. Replace the version in the snippets below with the latest tag from the [releases page](https://github.com/Tap-Payments/Checkout-IOS/tags).
@@ -47,6 +47,8 @@ sequenceDiagram
 ```
 
 ## Installation
+
+### Using more than one Tap SDK
 
 > [!IMPORTANT]
 > If your app also uses Card-iOS or TapApplePayKit-iOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. Checkout-IOS and Card-iOS share four libraries (`TapSwiftEntryKit`, `SharedDataModels-iOS`, `TapCardScannerWebWrapper-iOS` and `TapFontKit-iOS`), and all three use `TapCardVlidatorKit-iOS`. With a mix, the app gets those libraries twice.
