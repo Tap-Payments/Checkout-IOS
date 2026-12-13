@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Tap-Payments/Checkout-IOS.git",
       "state" : {
-        "revision" : "aeaa36d35b875a382f8e6c54e8cfdb1df90d1682",
-        "version" : "1.0.7"
+        "revision" : "085ac2b4a965e94125bbeb9ab5499787246985bf",
+        "version" : "1.0.10"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Tap-Payments/TapCardScannerWebWrapper-iOS.git",
       "state" : {
-        "revision" : "389436b81d1de6aafe43fc61ae4e1f8a8b4accec",
-        "version" : "0.0.6"
+        "revision" : "9242e3848df0c8b7bec03db3bdfbf1fc7aa6c363",
+        "version" : "0.0.11"
       }
     },
     {
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Tap-Payments/TapCardVlidatorKit-iOS.git",
       "state" : {
-        "revision" : "c0f84d2ab6e54ea3671dde059e1716d12be51880",
-        "version" : "1.0.26"
+        "revision" : "b3550ce30b31ac8eb161ecf9d0c64317032f605b",
+        "version" : "1.0.27"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Tap-Payments/TapFontKit-iOS.git",
       "state" : {
-        "revision" : "08cc8c405bddcadbdbecdfac119b5196bf514128",
-        "version" : "0.0.12"
+        "revision" : "5eb5029a99285a446b15a8c9650525579f46cdee",
+        "version" : "0.0.13"
       }
     }
   ],
