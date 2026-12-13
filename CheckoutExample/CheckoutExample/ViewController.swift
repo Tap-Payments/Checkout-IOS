@@ -7,7 +7,6 @@
 
 import UIKit
 import Checkout_IOS
-import SnapKit
 
 class ViewController: UIViewController, CheckoutSettingsViewControllerDelegate {
     private lazy var checkoutButton: UIButton = {
@@ -148,31 +147,34 @@ class ViewController: UIViewController, CheckoutSettingsViewControllerDelegate {
         view.addSubview(callbacksScrollView)
         callbacksScrollView.addSubview(callbacksLabel)
 
-        checkoutButton.snp.makeConstraints { make in
-            make.centerX.equalToSuperview()
-            make.top.equalTo(view.safeAreaLayoutGuide).offset(20)
-            make.width.equalTo(200)
-            make.height.equalTo(50)
+        [checkoutButton, configButton, callbacksScrollView, callbacksLabel].forEach {
+            $0.translatesAutoresizingMaskIntoConstraints = false
         }
-        
-        configButton.snp.makeConstraints { make in
-            make.centerX.equalTo(checkoutButton.snp.centerX)
-            make.top.equalTo(checkoutButton.snp.bottom).offset(10)
-            make.width.equalTo(200)
-            make.height.equalTo(50)
-        }
-        
-        callbacksScrollView.snp.makeConstraints { make in
-            make.top.equalTo(configButton.snp.bottom).offset(20)
-            make.left.equalToSuperview().offset(20)
-            make.right.equalToSuperview().offset(-20)
-            make.bottom.equalTo(view.safeAreaLayoutGuide).offset(-20)
-        }
-        
-        callbacksLabel.snp.makeConstraints { make in
-            make.edges.equalToSuperview().inset(UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8))
-            make.width.equalTo(callbacksScrollView.snp.width).offset(-16)
-        }
+
+        let safeArea = view.safeAreaLayoutGuide
+        let content = callbacksScrollView.contentLayoutGuide
+        NSLayoutConstraint.activate([
+            checkoutButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            checkoutButton.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 20),
+            checkoutButton.widthAnchor.constraint(equalToConstant: 200),
+            checkoutButton.heightAnchor.constraint(equalToConstant: 50),
+
+            configButton.centerXAnchor.constraint(equalTo: checkoutButton.centerXAnchor),
+            configButton.topAnchor.constraint(equalTo: checkoutButton.bottomAnchor, constant: 10),
+            configButton.widthAnchor.constraint(equalToConstant: 200),
+            configButton.heightAnchor.constraint(equalToConstant: 50),
+
+            callbacksScrollView.topAnchor.constraint(equalTo: configButton.bottomAnchor, constant: 20),
+            callbacksScrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            callbacksScrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            callbacksScrollView.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -20),
+
+            callbacksLabel.topAnchor.constraint(equalTo: content.topAnchor, constant: 8),
+            callbacksLabel.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 8),
+            callbacksLabel.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -8),
+            callbacksLabel.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -8),
+            callbacksLabel.widthAnchor.constraint(equalTo: callbacksScrollView.frameLayoutGuide.widthAnchor, constant: -16),
+        ])
     }
     
     private func addCallbackMessage(_ message: String) {
