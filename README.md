@@ -22,7 +22,7 @@ Tap Payments' iOS checkout SDK. Present a full Tap checkout sheet from your app,
 
 | | Swift Package Manager | CocoaPods |
 |---|---|---|
-| Latest version | **1.0.10** | **1.0.7** (CocoaPods trunk became read-only in December 2026) |
+| Latest version | **1.0.10** | **1.0.10**, from Tap's spec repo (see [CocoaPods](#cocoapods)). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.7**. |
 | Minimum iOS | 15.0 | 15.0 |
 | Xcode | 15 or later | 15 or later |
 | Tested with | Xcode 27.1, iOS 27.0 simulator | Xcode 27.1, iOS 27.0 simulator |
@@ -90,7 +90,7 @@ platform :ios, '15.0'
 
 target 'YourApp' do
   use_frameworks!
-  pod 'Checkout-IOS', '~> 1.0.7'
+  pod 'Checkout-IOS', '~> 1.0.10'
 end
 ```
 

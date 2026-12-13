@@ -1,46 +1,47 @@
 PODS:
-  - Checkout-IOS (1.0.7):
+  - Checkout-IOS (1.0.10):
     - SharedDataModels-iOS
     - TapCardScannerWebWrapper-iOS
     - TapFontKit-iOS
     - TapSwiftEntryKit
   - SharedDataModels-iOS (0.0.14)
-  - TapCardScannerWebWrapper-iOS (0.0.10):
+  - TapCardScannerWebWrapper-iOS (0.0.11):
     - SharedDataModels-iOS (>= 0.0.14)
     - TapCardVlidatorKit-iOS (>= 1.0.26)
-  - TapCardVlidatorKit-iOS (1.0.26)
-  - TapFontKit-iOS (0.0.12)
+  - TapCardVlidatorKit-iOS (1.0.27)
+  - TapFontKit-iOS (0.0.13)
   - TapSwiftEntryKit (2.0.2)
 
 DEPENDENCIES:
-  - Checkout-IOS (from `https://github.com/Tap-Payments/Checkout-IOS.git`, tag `1.0.7`)
+  - Checkout-IOS (from `https://github.com/Tap-Payments/Checkout-IOS.git`, tag `1.0.10`)
 
 SPEC REPOS:
+  https://github.com/Tap-Payments/PodSpecs:
+    - TapCardScannerWebWrapper-iOS
+    - TapFontKit-iOS
   trunk:
     - SharedDataModels-iOS
-    - TapCardScannerWebWrapper-iOS
     - TapCardVlidatorKit-iOS
-    - TapFontKit-iOS
     - TapSwiftEntryKit
 
 EXTERNAL SOURCES:
   Checkout-IOS:
     :git: https://github.com/Tap-Payments/Checkout-IOS.git
-    :tag: 1.0.7
+    :tag: 1.0.10
 
 CHECKOUT OPTIONS:
   Checkout-IOS:
     :git: https://github.com/Tap-Payments/Checkout-IOS.git
-    :tag: 1.0.7
+    :tag: 1.0.10
 
 SPEC CHECKSUMS:
-  Checkout-IOS: 4d326e8ef7ea01336455173ed729fc46f55dffb5
+  Checkout-IOS: cbed59a35d0ab225e5342ed87841aff5c40e564b
   SharedDataModels-iOS: c01a406594091c60e59e2d6bbe9fd810ab9ec5e9
-  TapCardScannerWebWrapper-iOS: 0c41ce74e5b1889056a863b0aa81147abf4abd11
-  TapCardVlidatorKit-iOS: 5d2edb8881c1d8c55f57bd7691e2af7e3cc9d8a2
-  TapFontKit-iOS: c020790e9d7ef7b99fd9c1bd33f8c6fdc75b30c9
+  TapCardScannerWebWrapper-iOS: b9aaab12688390cdf775c37cc877e331f2a75856
+  TapCardVlidatorKit-iOS: 9058b46a7e1a8449178e1d0552b2cd51f199874a
+  TapFontKit-iOS: a11f8bacc9a84a822db8ba528339f5624cd21291
   TapSwiftEntryKit: a3d866e56247953c6080e26f0263db8302d882c0
 
-PODFILE CHECKSUM: 22b2696f39f7f3f05c0482b54efb710a635b71be
+PODFILE CHECKSUM: 43a2dd8faaa247d1160fdeb03170259427083a96
 
 COCOAPODS: 1.16.2
